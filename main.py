@@ -228,14 +228,15 @@ def solve_graph(n, adj):
             cadj_list = remap(sub, verts)
             cn = len(verts)
         degs = [a.bit_count() for a in cadj_list]
-        if sum(degs) <= 840:
+        deg_sum = sum(degs)
+        if deg_sum <= 840:
             r = bipartite_vc(cn, cadj_list)
             if r is not None:
                 alpha += cn - r
                 continue
         # Low-degree vertices first sharpens the colouring bound on
         # irregular graphs; regular graphs keep their given order.
-        if cn > 10 and sum(degs) <= 640 and min(degs) < max(degs):
+        if cn > 10 and deg_sum <= 640 and min(degs) < max(degs):
             order = sorted(range(cn), key=lambda v: degs[v])
             cadj_list = remap(cadj_list, order)
         alpha += alpha_clique(cn, cadj_list)
